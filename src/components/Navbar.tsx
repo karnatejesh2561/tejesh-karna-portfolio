@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type MouseEvent } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
@@ -23,22 +23,16 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      });
-    });
     window.addEventListener("resize", () => {
       ScrollSmoother.refresh(true);
     });
   }, []);
+
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    const section = event.currentTarget.getAttribute("href");
+    if (section) smoother.scrollTo(section, true, "top top");
+  };
   return (
     <>
       <div className="header">
@@ -46,25 +40,25 @@ const Navbar = () => {
           TK
         </a>
         <a
-          href="mailto:tejeshkarna96@gmail.com"
+          href="mailto:tejeshkarna108@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          tejeshkarna96@gmail.com
+          tejeshkarna108@gmail.com
         </a>
         <ul>
           <li>
-            <a data-href="#about" href="#about">
+            <a data-href="#about" href="#about" onClick={handleNavClick}>
               <HoverLinks text="ABOUT" />
             </a>
           </li>
           <li>
-            <a data-href="#work" href="#work">
+            <a data-href="#work" href="#work" onClick={handleNavClick}>
               <HoverLinks text="WORK" />
             </a>
           </li>
           <li>
-            <a data-href="#contact" href="#contact">
+            <a data-href="#contact" href="#contact" onClick={handleNavClick}>
               <HoverLinks text="CONTACT" />
             </a>
           </li>

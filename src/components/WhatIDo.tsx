@@ -8,19 +8,22 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
+    const containers = containerRef.current.filter(
+      (container): container is HTMLDivElement => container !== null
+    );
+    const listeners = containers.map((container) => ({
+      container,
+      onClick: () => handleClick(container),
+    }));
     if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
+      listeners.forEach(({ container, onClick }) => {
+        container.classList.remove("what-noTouch");
+        container.addEventListener("click", onClick);
       });
     }
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
+      listeners.forEach(({ container, onClick }) => {
+        container.removeEventListener("click", onClick);
       });
     };
   }, []);
@@ -87,20 +90,20 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>FRONTEND</h3>
-              <h4>Building Interactive UIs</h4>
+              <h3>SALESFORCE</h3>
+              <h4>Enterprise Application Development</h4>
               <p>
-                Crafting performant, responsive interfaces with React.js, Next.js, and TypeScript. I build scalable UI systems with SSR, SSG, ISR, and modern styling practices for production-ready experiences.
+                Building enterprise workflows with Apex, Lightning Web Components, and Salesforce Flows. Experienced with Sales Cloud, Service Cloud, data access, security configuration, and REST API integrations.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">React.js</div>
-                <div className="what-tags">Next.js</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">JavaScript</div>
-                <div className="what-tags">Tailwind CSS</div>
-                <div className="what-tags">HTML5</div>
-                <div className="what-tags">CSS3</div>
+                <div className="what-tags">Apex</div>
+                <div className="what-tags">Lightning Web Components</div>
+                <div className="what-tags">Salesforce Flows</div>
+                <div className="what-tags">Sales Cloud</div>
+                <div className="what-tags">Service Cloud</div>
+                <div className="what-tags">SOQL / SOSL</div>
+                <div className="what-tags">REST APIs</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -124,20 +127,20 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>BACKEND</h3>
-              <h4>Scalable Server Architecture</h4>
+              <h3>FULL STACK</h3>
+              <h4>Modern Web Applications</h4>
               <p>
-                Designing robust APIs and full-stack workflows with Node.js, Express.js, MongoDB, and RESTful services. I also integrate AI APIs such as OpenAI, Gemini, and Claude into modern web products.
+                Developing responsive applications and reusable interfaces with React.js and Next.js, supported by Node.js services, REST APIs, and database integrations.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
+                <div className="what-tags">React.js</div>
+                <div className="what-tags">Next.js</div>
+                <div className="what-tags">JavaScript</div>
+                <div className="what-tags">TypeScript</div>
                 <div className="what-tags">Node.js</div>
-                <div className="what-tags">Express.js</div>
                 <div className="what-tags">MongoDB</div>
-                <div className="what-tags">REST APIs</div>
-                <div className="what-tags">OpenAI</div>
-                <div className="what-tags">Gemini</div>
-                <div className="what-tags">Claude</div>
+                <div className="what-tags">PostgreSQL</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -151,7 +154,7 @@ const WhatIDo = () => {
 export default WhatIDo;
 
 function handleClick(container: HTMLDivElement) {
-  container.classList.toggle("what-content-active");
+  const isActive = container.classList.toggle("what-content-active");
   container.classList.remove("what-sibling");
   if (container.parentElement) {
     const siblings = Array.from(container.parentElement.children);
@@ -159,7 +162,7 @@ function handleClick(container: HTMLDivElement) {
     siblings.forEach((sibling) => {
       if (sibling !== container) {
         sibling.classList.remove("what-content-active");
-        sibling.classList.toggle("what-sibling");
+        sibling.classList.toggle("what-sibling", isActive);
       }
     });
   }

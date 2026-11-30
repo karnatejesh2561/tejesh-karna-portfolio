@@ -221,11 +221,13 @@
   }
 
   .career-info-in {
-    gap: 0px;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .career-info h3 {
-    font-size: 33px;
+    font-size: 22px;
+    line-height: 1.2;
   }
 
   .career-info-in,

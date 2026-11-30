@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata: any = {
-    title: "Karna Tejesh Kumar | Frontend Engineer",
+    title: "Karna Tejesh Kumar | Software Engineer & Salesforce Developer",
     description:
-        "Portfolio of Karna Tejesh Kumar — Frontend Engineer and MERN Stack developer specializing in React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB, and AI-driven frontend experiences.",
+        "Portfolio of Karna Tejesh Kumar — Software Engineer and Salesforce Developer specializing in Apex, Lightning Web Components, Salesforce automation, React.js, Next.js, and Node.js.",
 };
 
 export default function RootLayout({

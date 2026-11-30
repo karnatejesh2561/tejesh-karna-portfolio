@@ -5,22 +5,22 @@ import { MdArrowBack, MdArrowForward } from "react-icons/md";
 
 const projects = [
   {
-    title: "PalAsk",
-    category: "AI Platform",
-    tools: "Next.js, TypeScript, Tailwind CSS",
+    title: "Together Buying",
+    category: "Real Estate Group-Buying Platform",
+    tools: "Salesforce, Apex, Lightning Web Components, Flows, REST APIs",
     description:
-      "Engineered AI-driven frontend workflows to automate content creation, streamline SSR and SEO, and improve user engagement with 20+ reusable UI components.",
-    timeline: "Sep 2025 - Nov 2025",
-    image: "/images/palask.png",
+      "Built 12+ Lightning Web Components and automated lead routing, case escalation, and approvals. Integrated billing and ERP systems, configured Experience Cloud security, and maintained 85%+ Apex test coverage.",
+    timeline: "Jul 2023 - Jul 2025",
+    image: "/images/together-buying.png",
   },
   {
-    title: "Together Buying",
-    category: "Group Purchasing E-commerce Platform",
-    tools: "Next.js, JavaScript, Sass, Node.js, Express, MongoDB",
+    title: "PalAsk.Ai",
+    category: "AI Platform",
+    tools: "React.js, Next.js, TypeScript, Node.js, MongoDB",
     description:
-      "Built scalable Next.js and Node.js workflows for real-time group deal updates, countdown timers, and order tracking while supporting 500+ orders reliably.",
-    timeline: "Mar 2023 - Jul 2025",
-    image: "/images/together-buying.png",
+      "Built 20+ reusable UI components and integrated frontend features with REST APIs and backend services. Improved page load time by up to 40% and user engagement by up to 25% through SSR and SEO optimization.",
+    timeline: "Jul 2023 - Jul 2025",
+    image: "/images/palask.png",
   },
 ];
 

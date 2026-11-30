@@ -10,8 +10,8 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:tejeshkarna96@gmail.com" data-cursor="disable">
-                tejeshkarna96@gmail.com
+              <a href="mailto:tejeshkarna108@gmail.com" data-cursor="disable">
+                tejeshkarna108@gmail.com
               </a>
             </p>
             <h4>Phone</h4>
@@ -21,16 +21,24 @@ const Contact = () => {
               </a>
             </p>
             <h4>Location</h4>
-            <p>Hyderabad / Bangalore</p>
+            <p>Hyderabad, India</p>
             <h4>Open to</h4>
             <p>Remote & Relocation</p>
             <h4>Education</h4>
             <p>
-              Bachelor&apos;s Degree in Computers
+              M.Sc. in Computers
               <br />
-              Vikram Simhapuri University • CGPA 8.0
+              Jagan&apos;s Degree College, Vikram Simhapuri University
               <br />
-              2019 - 2022
+              2026 - Present
+              <br />
+              B.Com • 2019 - 2022
+            </p>
+            <h4>Certifications</h4>
+            <p>
+              Salesforce Certified Platform Developer I • Jul 2025 - Nov 2026
+              <br />
+              React.js Certification • 2022 - Jul 2023
             </p>
           </div>
           <div className="contact-box">
